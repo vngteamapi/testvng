@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tạo Key - Admin</title>
+  <style>
+    body { font-family: Arial; background: #fafafa; padding: 20px; }
+    .box { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 0 10px #ccc; width: 400px; margin: auto; }
+    input, button { padding: 10px; width: 100%; margin: 5px 0; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Tạo Key Mới</h2>
+    <label>Key:</label>
+    <input id="keyValue" placeholder="Nhập key..." />
+
+    <label>Ngày hết hạn:</label>
+    <input type="datetime-local" id="expireTime">
+
+    <button onclick="generate()">Tạo file key.html</button>
+
+    <h3>Kết quả:</h3>
+    <textarea id="output" rows="10" style="width:100%;"></textarea>
+  </div>
+
+  <script>
+    function generate() {
+      const key = document.getElementById('keyValue').value.trim();
+      const expire = new Date(document.getElementById('expireTime').value).getTime();
+
+      if (!key || !expire) {
+        alert("Vui lòng nhập đủ thông tin!");
+        return;
+      }
+
+      const html = `
+<!DOCTYPE html>
+<html><body>
+<script>
+  window.KEY_DATA = {
+    key: "${key}",
+    expire: ${expire}
+  };
+</script>
+<p>Key đã được tạo lúc: ${new Date().toLocaleString()}</p>
+</body></html>`;
+
+      document.getElementById('output').value = html;
+    }
+  </script>
+</body>
+</html>
